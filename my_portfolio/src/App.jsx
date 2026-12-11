@@ -1,249 +1,470 @@
 
+import { useState } from "react";
 import "./App.css";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { SiLeetcode } from "react-icons/si";
 
 const skills = [
-  "React", "JavaScript", "HTML", "CSS",
-  "Flutter", "Dart", "Firebase", "Python",
-  "Pandas", "SQL", "SQLite", "Node.js"
+  {
+    category: "Programming",
+    items: ["Java", "Python", "JavaScript", "Dart"],
+  },
+  {
+    category: "Web Development",
+    items: ["React.js", "HTML5", "CSS3", "REST APIs", "Django"],
+  },
+  {
+    category: "Mobile Development",
+    items: ["Flutter", "Dart", "Firebase"],
+  },
+  {
+    category: "Database & Tools",
+    items: ["MySQL", "SQL", "Firestore", "Git", "GitHub", "Docker", "Postman"],
+  },
+  {
+    category: "Data Processing",
+    items: ["Pandas", "NumPy", "Data Cleaning", "Data Processing"],
+  },
 ];
 
 const projects = [
   {
-    title: "ProServeX",
-    category: "Mobile Application",
+    number: "01",
+    name: "ProServeX",
+    type: "Mobile Application",
     description:
-      "A service marketplace connecting customers with service professionals, with authentication, dashboards and payment integration.",
-    tech: ["Flutter", "Firebase", "Razorpay"],
-    link: "https://github.com/YOUR_USERNAME/ProServeX"
+      "A Flutter-based service marketplace connecting customers with skilled service providers. Includes worker registration, service requests, profiles, ratings and admin approval workflows.",
+    technologies: ["Flutter", "Dart", "Firebase", "Firestore"],
+    status: "Project",
+    link: "https://github.com/45vaibhav/Project__ProserveX",
   },
   {
-    title: "ExcelToDashboard",
-    category: "Data Analytics",
+    number: "02",
+    name: "Funding Matrix",
+    type: "Business Research Platform",
     description:
-      "A flexible Excel and CSV data processing solution that loads data into SQLite for interactive Metabase dashboards.",
-    tech: ["Python", "Pandas", "SQLite", "Metabase"],
-    link: "https://github.com/YOUR_USERNAME/ExcelToDashboard"
+      "A platform designed to help users explore businesses and analyze business funding opportunities using a Python-based application and data-driven interface.",
+    technologies: ["Python", "Streamlit", "SQL"],
+    status: "Project",
+    link: "https://github.com/45vaibhav",
   },
   {
-    title: "Python Automation",
-    category: "Automation",
+    number: "03",
+    name: "Billing Management",
+    type: "Web Application",
     description:
-      "A Python-based automation project that processes structured data and generates useful reports.",
-    tech: ["Python", "Pandas", "SQL"],
-    link: "https://github.com/YOUR_USERNAME"
-  }
+      "A billing management application being developed to manage customer details, product information and billing records through frontend, backend APIs and database integration.",
+    technologies: ["React.js", "Node.js", "MySQL"],
+    status: "In Development",
+    link: "https://github.com/45vaibhav",
+  },
 ];
 
 const services = [
   {
-    icon: "🌐",
+    icon: "01",
     title: "Website Development",
-    description: "Modern, responsive websites for businesses and startups."
+    description:
+      "Responsive and modern websites for businesses, professionals and startups.",
   },
   {
-    icon: "📱",
+    icon: "02",
     title: "Mobile App Development",
-    description: "Cross-platform mobile applications using Flutter and Firebase."
+    description:
+      "Cross-platform mobile applications using Flutter and Firebase.",
   },
   {
-    icon: "📊",
-    title: "Dashboard & Automation",
-    description: "Excel automation, data processing and interactive dashboards."
+    icon: "03",
+    title: "Dashboard & Data Solutions",
+    description:
+      "Data processing, SQL solutions and interactive business dashboards.",
   },
   {
-    icon: "🤖",
+    icon: "04",
     title: "Python Development",
-    description: "Python scripts and practical business automation solutions."
-  }
+    description:
+      "Python scripts, data cleaning and automation for practical workflows.",
+  },
 ];
 
 function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <div className="portfolio">
-      <nav className="navbar">
-        <a href="#home" className="logo">VK<span>.</span></a>
+      {/* NAVBAR */}
+      <header className="navbar">
+        <a href="#home" className="logo" onClick={closeMenu}>
+          VK<span>.</span>
+        </a>
 
-        <div className="nav-links">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#skills">Skills</a>
-          <a href="#projects">Projects</a>
-          <a href="#contact">Contact</a>
-        </div>
+        <button
+          className="menu-toggle"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle navigation"
+          aria-expanded={menuOpen}
+        >
+          {menuOpen ? "✕" : "☰"}
+        </button>
 
-        <a href="#contact" className="nav-button">Hire Me ↗</a>
-      </nav>
+        <nav className={`nav-links ${menuOpen ? "active" : ""}`}>
+          {["Home", "About", "Skills", "Projects", "Services", "Contact"].map(
+            (item) => (
+              <a
+                key={item}
+                href={`#${item.toLowerCase()}`}
+                onClick={closeMenu}
+              >
+                {item}
+              </a>
+            )
+          )}
+        </nav>
+
+        <a href="#contact" className="nav-cta">
+          Hire Me <span>↗</span>
+        </a>
+      </header>
 
       <main>
-        <section className="hero" id="home">
+        {/* HERO */}
+        <section className="hero section-container" id="home">
           <div className="hero-content">
-            <span className="availability">
-              <span className="dot"></span>
-              Available for freelance work
-            </span>
+            <div className="availability">
+              <span className="availability-dot"></span>
+              Open to opportunities
+            </div>
 
-            <p className="eyebrow">HELLO, I'M</p>
+            <p className="hero-overline">HELLO, I'M</p>
 
             <h1>
-              Vaibhav <span>Kapde.</span>
+              Vaibhav
+              <br />
+              <span>Madhav Kapde.</span>
             </h1>
 
             <h2>Software Developer</h2>
 
             <p className="hero-description">
-              I build modern websites, mobile applications,
-              dashboards and automation solutions that help
-              businesses grow.
+              I build useful digital experiences through web development,
+              mobile applications and data-driven solutions. I enjoy
+              transforming ideas into practical software.
             </p>
 
-            <div className="hero-buttons">
-              <a href="#projects" className="primary-btn">
-                Explore My Work ↗
+            <div className="hero-actions">
+              <a href="#projects" className="btn btn-primary">
+                Explore Projects <span>↗</span>
               </a>
-              <a href="#contact" className="secondary-btn">
-                Contact Me
+
+              <a href="#contact" className="btn btn-outline">
+                Let's Talk
               </a>
             </div>
 
-            <div className="social-links">
-              <a href="https://github.com/YOUR_USERNAME"
-                 target="_blank" rel="noreferrer">GitHub ↗</a>
-              <a href="https://linkedin.com/in/YOUR_USERNAME"
-                 target="_blank" rel="noreferrer">LinkedIn ↗</a>
-            </div>
+           
+
+<div className="hero-socials">
+  <a
+    href="https://github.com/45vaibhav"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="GitHub"
+    title="GitHub"
+  >
+    <FaGithub />
+  </a>
+
+  <a
+    href="https://www.linkedin.com/"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="LinkedIn"
+    title="LinkedIn"
+  >
+    <FaLinkedin />
+  </a>
+
+  <a
+    href="https://leetcode.com/u/YOUR_LEETCODE_USERNAME/"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="LeetCode"
+    title="LeetCode"
+  >
+    <SiLeetcode />
+  </a>
+</div>
+
+
           </div>
 
-          <div className="hero-visual">
-            <div className="code-card">
-              <div className="code-top">
-                <span></span><span></span><span></span>
-                <small>developer.js</small>
-              </div>
-              <pre>
-{`const developer = {
-  name: "Vaibhav",
-  role: "Software Developer",
-  skills: [
-    "React",
-    "Flutter",
-    "Python",
-    "Firebase"
-  ],
-  passion: "Building solutions"
-};
+          <div className="hero-image-area">
+            <div className="photo-glow"></div>
 
-developer.build();`}
-              </pre>
-              <div className="code-footer">
-                <span>● Ready to build</span>
-                <span>JavaScript</span>
+            <div className="profile-frame">
+              <img
+                src="/profile.jpg"
+                alt="Vaibhav Kapde"
+                className="profile-photo"
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                  e.currentTarget.nextElementSibling.style.display = "grid";
+                }}
+              />
+
+              <div className="photo-placeholder">VK</div>
+            </div>
+
+            <div className="floating-card floating-top">
+              <span className="floating-icon">💻</span>
+              <div>
+                <strong>Developer</strong>
+                <small>Building solutions</small>
               </div>
             </div>
-            <div className="floating-tag">💻 Clean Code</div>
+
+            <div className="floating-card floating-bottom">
+              <span className="floating-icon">✦</span>
+              <div>
+                <strong>Problem Solver</strong>
+                <small>Always learning</small>
+              </div>
+            </div>
+
+            <div className="image-caption">
+              <span>BASED IN</span>
+              <strong>Satara, Maharashtra, India</strong>
+            </div>
           </div>
         </section>
 
-        <section className="section about" id="about">
-          <p className="section-label">GET TO KNOW ME</p>
-          <h2>About <span>Me</span></h2>
+        {/* QUICK INTRO */}
+        <section className="quick-info">
+          <div>
+            <strong>2027</strong>
+            <span>Graduation</span>
+          </div>
+          <div>
+            <strong>5+</strong>
+            <span>Technology Areas</span>
+          </div>
+          <div>
+            <strong>3</strong>
+            <span>Featured Projects</span>
+          </div>
+          <div>
+            <strong>∞</strong>
+            <span>Learning Mindset</span>
+          </div>
+        </section>
 
-          <div className="about-card">
-            <div className="about-mark">VK</div>
-            <div>
-              <h3>Turning ideas into digital solutions.</h3>
+        {/* ABOUT */}
+        <section className="section-container section-block" id="about">
+          <div className="section-heading">
+            <p className="section-overline">A LITTLE ABOUT ME</p>
+            <h2>Building with purpose. <span>Learning every day.</span></h2>
+          </div>
+
+          <div className="about-layout">
+            <div className="about-symbol">VK<span>.</span></div>
+
+            <div className="about-content">
+              <h3>Hi, I'm Vaibhav Kapde.</h3>
+
               <p>
-                I'm Vaibhav Kapde, an Artificial Intelligence
-                and Data Science student and software developer.
-                I enjoy building practical applications,
-                responsive websites and data-driven solutions.
-                I work with modern technologies to solve
-                real-world problems.
+                I'm a final-year B.Tech Computer Science and Engineering
+                student at Karmaveer Bhaurao Patil College of Engineering,
+                Satara, Maharashtra.
               </p>
-              <a href="#contact" className="text-link">
-                Let's work together ↗
+
+              <p>
+                My technical interests include software development,
+                web applications, mobile application development,
+                Python and database technologies. I enjoy learning
+                new tools and applying them to real-world problems.
+              </p>
+
+              <div className="about-details">
+                <div>
+                  <span>EDUCATION</span>
+                  <strong>B.Tech – Computer Science & Engineering</strong>
+                </div>
+                <div>
+                  <span>COLLEGE</span>
+                  <strong>KBPCOE, Satara</strong>
+                </div>
+                <div>
+                  <span>EXPECTED GRADUATION</span>
+                  <strong>2027</strong>
+                </div>
+              </div>
+
+              <a
+                href="/Vaibhav-Kapde-Resume.pdf"
+                download
+                className="btn btn-outline resume-btn"
+              >
+                Download Resume ↓
               </a>
             </div>
           </div>
         </section>
 
-        <section className="section" id="skills">
-          <p className="section-label">MY TECHNOLOGIES</p>
-          <h2>Skills & <span>Tools</span></h2>
+        {/* SKILLS */}
+        <section className="section-container section-block" id="skills">
+          <div className="section-heading">
+            <p className="section-overline">MY TECH STACK</p>
+            <h2>Skills & <span>Technologies</span></h2>
+            <p className="section-subtitle">
+              Technologies and tools I use to develop software and solve
+              problems.
+            </p>
+          </div>
 
           <div className="skills-grid">
-            {skills.map((skill) => (
-              <div className="skill" key={skill}>
-                <span className="skill-dot"></span>
-                {skill}
-              </div>
+            {skills.map((group) => (
+              <article className="skill-card" key={group.category}>
+                <h3>{group.category}</h3>
+
+                <div className="skill-tags">
+                  {group.items.map((skill) => (
+                    <span key={skill}>{skill}</span>
+                  ))}
+                </div>
+              </article>
             ))}
           </div>
         </section>
 
-        <section className="section" id="projects">
-          <p className="section-label">WHAT I'VE BUILT</p>
-          <h2>Featured <span>Projects</span></h2>
+        {/* PROJECTS */}
+        <section className="section-container section-block" id="projects">
+          <div className="section-heading">
+            <p className="section-overline">MY WORK</p>
+            <h2>Featured <span>Projects</span></h2>
+            <p className="section-subtitle">
+              A selection of applications and solutions I've worked on.
+            </p>
+          </div>
 
           <div className="projects-grid">
-            {projects.map((project, index) => (
-              <article className="project-card" key={project.title}>
-                <div className="project-number">
-                  0{index + 1} / PROJECT
+            {projects.map((project) => (
+              <article className="project-card" key={project.number}>
+                <div className="project-top">
+                  <span className="project-number">{project.number}</span>
+                  <span className="project-status">{project.status}</span>
                 </div>
-                <p className="project-category">{project.category}</p>
-                <h3>{project.title}</h3>
-                <p className="project-description">
-                  {project.description}
-                </p>
-                <div className="tech-list">
-                  {project.tech.map((tech) => (
+
+                <p className="project-type">{project.type}</p>
+                <h3>{project.name}</h3>
+                <p className="project-description">{project.description}</p>
+
+                <div className="project-tags">
+                  {project.technologies.map((tech) => (
                     <span key={tech}>{tech}</span>
                   ))}
                 </div>
-                <a href={project.link}
-                   target="_blank" rel="noreferrer"
-                   className="project-link">
-                  View Project ↗
+
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="project-link"
+                >
+                  Explore Project <span>↗</span>
                 </a>
               </article>
             ))}
           </div>
         </section>
 
-        <section className="section" id="services">
-          <p className="section-label">HOW I CAN HELP</p>
-          <h2>My <span>Services</span></h2>
+
+
+
+        {/* SERVICES */}
+        <section className="section-container section-block" id="services">
+          <div className="section-heading">
+            <p className="section-overline">WHAT I CAN DO</p>
+            <h2>Services I <span>Offer</span></h2>
+            <p className="section-subtitle">
+              Practical development services for businesses and individuals.
+            </p>
+          </div>
 
           <div className="services-grid">
             {services.map((service) => (
-              <div className="service-card" key={service.title}>
-                <div className="service-icon">{service.icon}</div>
+              <article className="service-card" key={service.number}>
+                <span className="service-number">{service.number}</span>
                 <h3>{service.title}</h3>
                 <p>{service.description}</p>
-              </div>
+                <a href="#contact">Discuss a project ↗</a>
+              </article>
             ))}
           </div>
         </section>
 
+        {/* CONTACT */}
         <section className="contact-section" id="contact">
-          <p className="section-label">HAVE A PROJECT IN MIND?</p>
-          <h2>Let's build something <span>great.</span></h2>
-          <p>
-            Have an idea or need a developer for your project?
-            I'd love to hear from you.
+          <p className="section-overline">HAVE AN IDEA?</p>
+
+          <h2>
+            Let's create something
+            <br />
+            <span>meaningful together.</span>
+          </h2>
+
+          <p className="contact-description">
+            Have a project, business idea or freelance opportunity?
+            Feel free to reach out. Let's discuss how I can help.
           </p>
 
-          <a className="primary-btn"
-             href="mailto:YOUR_EMAIL@gmail.com">
-            Let's Talk ↗
+          <div className="contact-buttons">
+           
+<a
+  href="https://mail.google.com/mail/?view=cm&fs=1&to=madhavkapde1976@gmail.com&su=Freelance%20Project%20Inquiry&body=Hello%20Vaibhav%2C%0A%0AI%20am%20interested%20in%20your%20development%20services.%20Please%20share%20more%20details."
+  target="_blank"
+  rel="noopener noreferrer"
+  className="btn btn-primary"
+>
+  Email Me
+</a>
+
+
+            <a
+              className="btn btn-whatsapp"
+              href="https://wa.me/917498146954?text=Hi%20Vaibhav,%20I%20want%20to%20discuss%20a%20project."
+              target="_blank"
+              rel="noreferrer"
+            >
+              WhatsApp Me ↗
+            </a>
+          </div>
+
+          <a
+            href="mailto:madhavkapde1976@gmail.com"
+            className="contact-email"
+          >
+            madhavkapde1976@gmail.com
           </a>
         </section>
       </main>
 
-      <footer>
-        <a href="#home" className="logo">VK<span>.</span></a>
-        <p>© {new Date().getFullYear()} Vaibhav Kapde. All rights reserved.</p>
-        <a href="#home">Back to top ↑</a>
+      {/* FOOTER */}
+      <footer className="footer">
+        <a href="#home" className="logo">
+          VK<span>.</span>
+        </a>
+
+        <p>Designed & developed by Vaibhav Kapde.</p>
+
+        <div className="footer-links">
+          <a href="https://github.com/45vaibhav" target="_blank" rel="noreferrer">
+            GitHub
+          </a>
+          <a href="mailto:madhavkapde1976@gmail.com">Email</a>
+          <a href="#home">Back to top ↑</a>
+        </div>
       </footer>
     </div>
   );
